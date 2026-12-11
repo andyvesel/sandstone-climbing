@@ -660,6 +660,22 @@ def main():
 
     with open(os.path.join(OUT, "index.html"), "w") as f:
         f.write(INDEX_TEMPLATE.format(items="\n".join(index_items)))
+
+    # Cloudflare Pages build-output files: charset + sensible static caching.
+    headers = (
+        "/*\n"
+        "  X-Content-Type-Options: nosniff\n"
+        "  Content-Type: text/html; charset=utf-8\n"
+        "  Cache-Control: public, max-age=3600\n"
+    )
+    with open(os.path.join(OUT, "_headers"), "w") as f:
+        f.write(headers)
+
+    # Root path serves the dashboard at /.
+    redirects = "/* /index.html 200\n"
+    with open(os.path.join(OUT, "_redirects"), "w") as f:
+        f.write(redirects)
+
     print(f"\nbuilt {count} pages in {OUT}/")
 
 
