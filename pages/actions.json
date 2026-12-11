@@ -1,0 +1,6 @@
+[
+  {"type": "assert", "selector": "header.hero h1", "property": "text", "equals": "Srbsko / Karlštejn"},
+  {"type": "assert", "selector": "#conditions h2", "property": "text", "equals": "Dry-rock conditions"},
+  {"type": "assert", "selector": "#access h2", "property": "text", "equals": "Getting there, car-free"},
+  {"type": "assert", "selector": "#sleep h2", "property": "text", "equals": "Where to sleep & how to book"}
+]

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.sandstonerain.update</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/andyvesel/Documents/MultiTool/HomeChats/Chat-2/deploy.sh</string>
+    <string>update</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/andyvesel/Documents/MultiTool/HomeChats/Chat-2</string>
+
+  <key>StartInterval</key>
+  <integer>3600</integer>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>StandardOutPath</key>
+  <string>/Users/andyvesel/Documents/MultiTool/HomeChats/Chat-2/.deploy/launchd-update.out.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>/Users/andyvesel/Documents/MultiTool/HomeChats/Chat-2/.deploy/launchd-update.err.log</string>
+</dict>
+</plist>

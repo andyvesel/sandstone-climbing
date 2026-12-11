@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Srbsko / Karlštejn — crag dossier &amp; dry-rock conditions</title>
+<meta name="description" content="Car-free sandstone climbing guide to Srbsko / Karlštejn, Czechia: getting there by train, where to sleep, what to climb, current dry-rock conditions, and bad-weather plans.">
+<style>
+  :root{
+    --sand:#E8DFD0;
+    --sand-dark:#C9BCA4;
+    --rock:#4A4240;
+    --rock-deep:#2E2A29;
+    --lichen:#6E7B52;
+    --lichen-light:#8FA276;
+    --clay:#A45C3C;
+    --paper:#FAF6EE;
+    --wet:#3D6B8F;
+    --warn:#B76E2A;
+    --line:#D8CCB8;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--rock-deep);
+    background:var(--paper);
+    line-height:1.55;
+  }
+  .wrap{max-width:840px;margin:0 auto;padding:0 20px}
+  header.hero{
+    background:linear-gradient(135deg,var(--rock) 0%,var(--rock-deep) 55%,var(--lichen) 130%);
+    color:var(--sand);
+    padding:42px 0 30px;
+  }
+  .hero .kicker{
+    font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--lichen-light);margin:0 0 10px;
+  }
+  .hero h1{font-size:clamp(1.7rem,5vw,2.6rem);margin:0 0 6px;color:#fff}
+  .hero .area{font-size:1.05rem;color:var(--sand);opacity:.92}
+  .hero .meta{margin-top:16px;font-size:.9rem;color:var(--lichen-light)}
+  .hero .meta b{color:var(--sand)}
+
+  .rule{
+    margin:18px 0 0;padding:12px 16px;border-left:4px solid var(--clay);
+    background:rgba(255,255,255,.06);font-style:italic;
+  }
+  .rule .cs{display:block;font-style:normal;font-size:.85rem;color:var(--lichen-light);margin-top:4px}
+
+  section{background:#fff;border-bottom:1px solid var(--line);padding:30px 0}
+  section h2{font-size:1.25rem;margin:0 0 6px;color:var(--rock)}
+  section .lead{color:#6b6257;margin:0 0 18px}
+  h3{font-size:1rem;color:var(--rock);margin:22px 0 8px}
+
+  /* conditions block */
+  .cond{border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;background:#fff}
+  .cond .bar{display:flex;align-items:center;gap:12px;padding:14px 18px;color:#fff;font-weight:600}
+  .cond .bar.warn{background:var(--warn)}
+  .cond .bar .st{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;opacity:.9;margin-left:auto}
+  .cond .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line)}
+  .cond .fact{background:#fff;padding:14px 16px}
+  .cond .fact .k{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#8b8171}
+  .cond .fact .v{font-size:1.25rem;font-weight:700;color:var(--rock-deep);margin-top:2px}
+  .cond .fact .v small{font-size:.8rem;font-weight:500;color:#8b8171}
+  .src{font-size:.78rem;color:#8b8171;padding:10px 16px;background:#fbf7ef}
+
+  ul.clean{list-style:none;margin:0;padding:0}
+  ul.clean li{padding:10px 0;border-bottom:1px solid #f0e9db}
+  ul.clean li:last-child{border-bottom:none}
+  ul.clean .step{display:inline-block;min-width:22px;color:var(--lichen);font-weight:700}
+  .btn{
+    display:inline-block;margin-top:8px;padding:10px 16px;border-radius:8px;
+    background:var(--rock);color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;
+    border:1px solid var(--rock);
+  }
+  .btn:hover{background:var(--rock-deep)}
+  .btn.liche{background:var(--lichen);border-color:var(--lichen)}
+  .btn.liche:hover{background:var(--lichen-light)}
+  .badge{display:inline-block;background:var(--sand);color:var(--rock);border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:600;margin-left:6px}
+  .winter{background:#f0f4ea;border-left:4px solid var(--lichen);padding:12px 16px;border-radius:6px;font-size:.92rem}
+  a{color:var(--lichen);text-decoration-color:var(--liche-light)}
+  a:hover{color:var(--clay)}
+  footer{background:var(--rock-deep);color:var(--sand);padding:26px 0;font-size:.85rem}
+  footer .src{color:var(--lichen-light);font-size:.78rem;margin-top:8px}
+  @media (max-width:520px){
+    .cond .facts{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Sandstone crag · Czechia</p>
+    <h1>Srbsko / Karlštejn</h1>
+    <p class="area">Bohemian Karst · limestone valley under Karlštejn castle</p>
+    <div class="meta"><b>Nearest weather station:</b> Dobřichovice · 10.1&nbsp;km</div>
+    <p class="rule">
+      “Lezení je povoleno jen na suchých skalách.”
+      <span class="cs">Climbing is permitted only on dry rock. The verdict below is an estimate, not a permit.</span>
+    </p>
+  </div>
+</header>
+
+<section id="conditions">
+  <div class="wrap">
+    <h2>Dry-rock conditions</h2>
+    <p class="lead">Based on hourly precipitation from the Czech Hydrometeorological Institute (CHMI) open data.</p>
+
+    <div class="cond">
+      <div class="bar warn">
+        Conditions: data stale at last update
+        <span class="st">Estimate</span>
+      </div>
+      <div class="facts">
+        <div class="fact"><div class="k">Last rain</div><div class="v">260 h ago</div></div>
+        <div class="fact"><div class="k">Rain 24 h</div><div class="v">0.0 <small>mm</small></div></div>
+        <div class="fact"><div class="k">Rain 72 h</div><div class="v">0.0 <small>mm</small></div></div>
+        <div class="fact"><div class="k">Temp</div><div class="v">−2.5 <small>°C</small></div></div>
+      </div>
+      <div class="src">Station Dobřichovice (CHMI open data, UTC). Data last updated ~6.5 h ago — refresh after the hourly feed writes. Rock strength is reduced for several days after rain; check official closure status before you go.</div>
+    </div>
+  </div>
+</section>
+
+<section id="access">
+  <div class="wrap">
+    <h2>Getting there, car-free</h2>
+    <p class="lead">From Prague by train + short walk — no car needed.</p>
+    <ul class="clean">
+      <li><span class="step">1</span> <b>Prague hl.n → Srbsko</b> on the regional line S6 to Beroun. ~45 min.</li>
+      <li><span class="step">2</span> Get off at <b>Srbsko</b> station, next to the Berounka river.</li>
+      <li><span class="step">3</span> Walk ~15 min along the valley track to the crag base under Karlštejn. The path is flat and signed.</li>
+      <li><span class="step">4</span> <b>Last return</b>: check the evening departure from Srbsko to Prague so you are not stranded (Sunday schedules are shorter).</li>
+    </ul>
+    <a class="btn" href="https://idos.idnes.cz/vlakyautobusymhdvse/spojeni/" target="_blank" rel="noopener">Plan the journey on IDOS</a>
+  </div>
+</section>
+
+<section id="sleep">
+  <div class="wrap">
+    <h2>Where to sleep &amp; how to book</h2>
+    <p class="lead">Base yourself in Srbsko, Karlštejn village, or nearby Beroun.</p>
+    <ul class="clean">
+      <li><b>Karlštejn</b> — small pensions and guesthouses at the castle foot, English spoken, online booking. Quick shuttle/train up the valley.</li>
+      <li><b>Beroun</b> — larger town, more options + supermarket; regular trains back to Srbsko.</li>
+      <li><b>Booking tips</b> — weekends fill fast May–Sept; book ahead. Half-board is common and handy after a long day on rock.</li>
+    </ul>
+    <a class="btn liche" href="https://www.booking.com/searchresults.html?ss=Karl%C5%A1tejn" target="_blank" rel="noopener">See stays near Karlštejn</a>
+  </div>
+</section>
+
+<section id="climb">
+  <div class="wrap">
+    <h2>What to climb</h2>
+    <p class="lead">Srbsko is a classic sandstone limestone valley with routes across the grades plus trad sandstone nearby.</p>
+    <ul class="clean">
+      <li>Sector highlights, grade spread and the full route list live on the climbing databases — linked rather than copied here.</li>
+      <li>Respect Czech sandstone ethics (toprope-friendly, no bolts on many classics, soft sandstone rules).</li>
+    </ul>
+    <a class="btn" href="https://www.thecrag.com/en/climbing/czechia/" target="_blank" rel="noopener">Routes on theCrag</a>
+  </div>
+</section>
+
+<section id="badweather">
+  <div class="wrap">
+    <h2>Bad weather &amp; closure status</h2>
+    <p class="lead">Sandstone is closed when wet or frozen — check official status, not just the forecast.</p>
+    <ul class="clean">
+      <li><b>Official closure status</b>: the local climbing association publishes current closures — always verify before going.</li>
+      <li><b>If it rains</b>: Karlštejn castle and the Český Kras museums are nearby indoor options.</li>
+      <li><b>Activity link</b>: use the area link on theCrag for the authoritative closure notice.</li>
+    </ul>
+    <a class="btn" href="https://www.thecrag.com/en/climbing/czechia/" target="_blank" rel="noopener">Check closure status</a>
+  </div>
+</section>
+
+<section id="winter">
+  <div class="wrap">
+    <div class="winter">
+      <b>Winter note</b> — this region is primarily a spring–autumn crag. In cold, wet months sandstone can stay closed for days. Snow/avalanche and hut links are part of the separate <i>Winter module</i> (Krkonoše/Jeseníky) toggled Nov–Apr; Srbsko rarely needs it.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Sandstone crag dossier · pilot page for <b>Srbsko / Karlštejn</b>. Conditions from CHMI open data (hourly precipitation). Verdicts are estimates — always climb only on dry rock.</p>
+    <p class="src">Data source: CHMI open data (opendata.chmi.cz). Routes and closures via theCrag. Travel via IDOS.</p>
+  </div>
+</footer>
+
+</body>
+</html>
