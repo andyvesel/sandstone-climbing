@@ -671,11 +671,6 @@ def main():
     with open(os.path.join(OUT, "_headers"), "w") as f:
         f.write(headers)
 
-    # Root path serves the dashboard at /.
-    redirects = "/* /index.html 200\n"
-    with open(os.path.join(OUT, "_redirects"), "w") as f:
-        f.write(redirects)
-
     print(f"\nbuilt {count} pages in {OUT}/")
 
 
