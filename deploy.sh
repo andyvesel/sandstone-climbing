@@ -5,6 +5,7 @@
 #   update        ingest current CHMI data (run hourly)
 #   recent        backfill last 7 days of the rolling window (run daily)
 #   full          update + recent + export (deploy trigger / manual)
+#   publish       full + git commit + push (for automatic scheduled deploy)
 #   export        only rebuild static pages from rain.db
 #
 # Pure Python, no Node/wrangler needed to build.
@@ -49,8 +50,26 @@ case "$mode" in
     "$PYTHON" export_pages.py | tee -a "$LOG"
     log "==] done. _site pages: $(ls _site/*.html | wc -l | tr -d ' ')"
     ;;
+  publish)
+    log "==] publish: full + git push"
+    "$PYTHON" sandstone_rain.py update | tee -a "$LOG"
+    "$PYTHON" sandstone_rain.py recent --days 7 | tee -a "$LOG"
+    "$PYTHON" export_pages.py | tee -a "$LOG"
+    log "==] done. _site pages: $(ls _site/*.html | wc -l | tr -d ' ')"
+
+    # Commit fresh build and push so Cloudflare Pages redeploys.
+    git add -A
+    if git diff --cached --quiet; then
+      log "no changes to commit (data unchanged)"
+    else
+      git commit -m "chore: refresh CHMI conditions $(date +%Y-%m-%d)" \
+        >>"$LOG" 2>&1
+      git push >>"$LOG" 2>&1
+      log "pushed to origin/main"
+    fi
+    ;;
   *)
-    echo "usage: $0 {update|recent|export|full}" >&2
+    echo "usage: $0 {update|recent|export|full|publish}" >&2
     exit 2
     ;;
 esac
