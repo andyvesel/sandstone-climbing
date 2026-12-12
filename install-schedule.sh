@@ -2,7 +2,7 @@
 # install-schedule.sh - install the launchd schedules for sandstone rain.
 #
 # Loads two LaunchAgents:
-#   com.sandstonerain.update  - ingest CHMI data (StartInterval 3600s)
+#   com.sandstonerain.update  - ingest + publish CHMI data (twice daily 07:00/19:00)
 #   com.sandstonerain.recent  - backfill rolling 7-day window (daily 04:40)
 #
 # Each job calls deploy.sh with an absolute path, so no login shell PATH is
@@ -22,8 +22,8 @@ for job in com.sandstonerain.update com.sandstonerain.recent; do
   dst="$LA/$job.plist"
   cp "$PROJECT_DIR/infra/$job.plist" "$dst"
   # sanity references: absolute path inside the copied plist
-  if ! grep -q "deploy.sh" "$dst"; then
-    echo "! $dst does not reference deploy.sh; aborting" >&2
+  if ! grep -q "$PROJECT_DIR/deploy.sh" "$dst"; then
+    echo "! $dst does not reference $PROJECT_DIR/deploy.sh; aborting" >&2
     exit 1
   fi
   launchctl unload "$dst" >/dev/null 2>&1 || true
