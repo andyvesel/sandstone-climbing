@@ -55,6 +55,7 @@ CRAG_INFO = {
         ],
         "winter": ("this region is primarily a spring–autumn crag. In cold, wet months sandstone "
                    "can stay closed for days."),
+        "satellite": "https://www.thecrag.com/en/climbing/czech-republic/area/338594523",
     },
     "hruba_skala": {
         "area": "Český ráj (Bohemian Paradise) · sandstone ‘rock town’ of towers",
@@ -464,7 +465,7 @@ TEMPLATE = """<!DOCTYPE html>
     <ul class="clean">
 {badweather_items}
     </ul>
-    <a class="btn" href="https://www.thecrag.com/en/climbing/czechia/" target="_blank" rel="noopener">Check closure status</a>
+    <a class="btn" href="{thecrag_url}" target="_blank" rel="noopener">Check closure status</a>
   </div>
 </section>
 
