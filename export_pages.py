@@ -380,9 +380,16 @@ TEMPLATE = """<!DOCTYPE html>
   footer .src{{color:var(--lichen-light);font-size:.78rem;margin-top:8px}}
   @media (max-width:520px){{ .cond .facts{{grid-template-columns:repeat(2,1fr)}} }}
   @media (prefers-reduced-motion:reduce){{ html{{scroll-behavior:auto}} }}
+  .home-link{{position:fixed;top:14px;left:16px;z-index:50;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:rgba(42,38,36,.72);color:var(--sand);text-decoration:none;font-size:.86rem;font-weight:600;border:1px solid rgba(233,223,208,.35);backdrop-filter:blur(4px)}}
+  .home-link span{{font-size:1.1rem;line-height:1}}
+  .home-link:hover{{background:var(--rock-deep);color:#fff;border-color:var(--lichen)}}
 </style>
 </head>
 <body>
+
+<a class="home-link" href="index.html" aria-label="Back to all crags">
+  <span>‹</span> All crags
+</a>
 
 <header class="hero">
   <div class="wrap">
