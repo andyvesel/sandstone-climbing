@@ -71,16 +71,16 @@ Two jobs are installed:
 
 | Job | Schedule | Action |
 |---|---|---|
-| `com.sandstonerain.update` | every 3600 s (`StartInterval`) + at load | `./deploy.sh update` — ingest CHMI |
+| `com.sandstonerain.update` | twice daily 07:00 & 19:00 (`StartCalendarInterval`) | `./deploy.sh publish` — ingest CHMI + rebuild + commit + push |
 | `com.sandstonerain.recent` | daily 04:40 (`StartCalendarInterval`) | `./deploy.sh recent` — backfill rolling 7-day window |
 
-After each ingestion you still need a fresh commit of `_site/` to redeploy:
-either run `./deploy.sh full` manually, or use a **GitHub Actions cron** that
-runs `./deploy.sh full` and pushes fresh `_site/` (works without this machine
-being on).
+The `update` job runs `publish`, so a fresh `_site/` is rebuilt and pushed after
+each run — Cloudflare Pages redeploys automatically. No manual commit needed.
 
-`update` is hourly because the root daily file retains only ~1 week and the
-current month is only written forward. See `infra/*.plist` and
+`update` runs twice a day because the root daily file retains only ~1 week and
+the current month is only written forward; the drying verdict is a coarse
+hourly-scale estimate, so twice daily keeps it fresh without hourly churn.
+See `infra/*.plist` and `install-schedule.sh`.
 `install-schedule.sh`.
 
 Logs: `.deploy/launchd-*.{out,err}.log` and dated `.deploy/YYYY-MM-DD.log`.
