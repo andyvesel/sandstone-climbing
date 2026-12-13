@@ -509,6 +509,11 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   .verdict{{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:999px}}
   .ok{{background:#6E7B52;color:#fff}}.warn{{background:#B76E2A;color:#fff}}
   .rule{{margin-top:22px;font-style:italic;color:#C9BCA4;font-size:.9rem}}
+  .sep{{border:0;border-top:1px solid #4a4542;margin:40px 0 28px}}
+  #sandstone-rules h2{{color:#fff;font-size:1.35rem;margin:0 0 8px}}
+  section .sub{{color:#C9BCA4;margin:0 0 18px;font-size:.95rem}}
+  ol.rules{{margin:0 0 20px;padding-left:22px}}
+  ol.rules li{{margin:10px 0;padding-left:4px;line-height:1.6}}
 </style>
 </head>
 <body>
@@ -524,6 +529,24 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     </tbody>
   </table>
   <p class="rule">Verdicts are estimates. Official rule: “Lezení je povoleno jen na suchých skalách” — climb only on dry rock. Data source: CHMI open data.</p>
+
+  <hr class="sep">
+  <section id="sandstone-rules">
+    <h2>Sandstone climbing rules (ČHS)</h2>
+    <p class="sub">The official Czech rules for climbing on sandstone — what every visitor must follow.</p>
+    <ol class="rules">
+      <li><b>Climb only on dry rock.</b> Wet or damp sandstone loses strength and is easily damaged — this is the single most important rule.</li>
+      <li><b>No chalk, magnesium or any friction powder.</b> It is not part of the sandstone tradition and lowers the value of the ascent.</li>
+      <li><b>Leave the rock unchanged.</b> Do not carve, grind or add holds; do not damage the surface with a rope — use raps or lower a partner with protection.</li>
+      <li><b>Protection must not hurt the rock.</b> Only slings (slingettes), fixed rings and bolted protection allowed. Cams, wedges, pegs and other expanding devices are banned on Czech sandstone.</li>
+      <li><b>Climb from the ground up, no pre-inspection from a rope.</b> Free-climbing only, without artificial aids; using ladders, trees or pulling on the rope is not sport climbing.</li>
+      <li><b>Respect closures and access.</b> Use only designated climbing areas and approaches; follow signs placed by landowners and nature protection.</li>
+      <li><b>Bolts and fixed gear are maintained by the local commission (OVK).</b> Treat them carefully — when top-roping, use your own carabiner at the anchor and lower off when finished.</li>
+      <li><b>Report problems.</b> Tell the local climbing commission (OVK) or administrator if you find damaged or unsafe fixed protection.</li>
+    </ol>
+    <p class="sub"><b>Grade scales:</b> routes use the Saxon scale (grade I and up, subgrades VIIa/b/c onward); boulder problems use the Fontainebleau scale (Fb). Climbing styles: On Sight (OS), Flash, Redpoint (RP), Pinkpoint (PP), Absolutely Free (AF), Top-rope (TR).</p>
+    <p class="rule">Official document: <a href="https://www.horosvaz.cz/res/archive/003422.pdf?seek=1312359965" target="_blank" rel="noopener">Pravidla lezení v pískovcových skalních oblastech v Čechách (ČHS, PDF, Czech, original)</a></p>
+  </section>
 </div>
 </body>
 </html>

@@ -18,6 +18,11 @@
   .verdict{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:999px}
   .ok{background:#6E7B52;color:#fff}.warn{background:#B76E2A;color:#fff}
   .rule{margin-top:22px;font-style:italic;color:#C9BCA4;font-size:.9rem}
+  .sep{border:0;border-top:1px solid #4a4542;margin:40px 0 28px}
+  #sandstone-rules h2{color:#fff;font-size:1.35rem;margin:0 0 8px}
+  section .sub{color:#C9BCA4;margin:0 0 18px;font-size:.95rem}
+  ol.rules{margin:0 0 20px;padding-left:22px}
+  ol.rules li{margin:10px 0;padding-left:4px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -29,18 +34,36 @@
       <tr><th>Crag</th><th>Conditions</th><th>Station</th><th>Dist.</th><th>Rain 24 h</th><th>Last rain</th></tr>
     </thead>
     <tbody>
-      <tr><td><a href="adrspach.html">Adrspach</a></td><td><span class="verdict warn">WET</span></td><td>Teplice nad Metují Zdoňov</td><td>3.3 km</td><td>1.8 mm</td><td>2 h</td></tr>
-      <tr><td><a href="broumov.html">Broumov</a></td><td><span class="verdict warn">WET</span></td><td>Broumov</td><td>1.8 km</td><td>2.0 mm</td><td>2 h</td></tr>
-      <tr><td><a href="decin.html">Decin</a></td><td><span class="verdict warn">WET</span></td><td>Děčín</td><td>2.8 km</td><td>5.6 mm</td><td>5 h</td></tr>
-      <tr><td><a href="harrachov.html">Harrachov</a></td><td><span class="verdict warn">WET</span></td><td>Harrachov</td><td>0.9 km</td><td>16.4 mm</td><td>1 h</td></tr>
-      <tr><td><a href="hruba_skala.html">Hruba Skala</a></td><td><span class="verdict warn">WET</span></td><td>Turnov</td><td>6.1 km</td><td>6.3 mm</td><td>4 h</td></tr>
-      <tr><td><a href="prachov.html">Prachov</a></td><td><span class="verdict warn">WET</span></td><td>Holenice</td><td>6.0 km</td><td>6.9 mm</td><td>3 h</td></tr>
-      <tr><td><a href="srbsko.html">Srbsko</a></td><td><span class="verdict ok">DRYING ~12h</span></td><td>Dobřichovice</td><td>10.1 km</td><td>0.1 mm</td><td>36 h</td></tr>
-      <tr><td><a href="teplice_nm.html">Teplice Nm</a></td><td><span class="verdict warn">WET</span></td><td>Teplice nad Metují Zdoňov</td><td>5.3 km</td><td>1.8 mm</td><td>2 h</td></tr>
-      <tr><td><a href="tisa.html">Tisa</a></td><td><span class="verdict warn">WET</span></td><td>Tisá</td><td>0.0 km</td><td>4.7 mm</td><td>5 h</td></tr>
+      <tr><td><a href="adrspach.html">Adrspach</a></td><td><span class="verdict warn">WET</span></td><td>Teplice nad Metují Zdoňov</td><td>3.3 km</td><td>1.7 mm</td><td>8 h</td></tr>
+      <tr><td><a href="broumov.html">Broumov</a></td><td><span class="verdict warn">WET</span></td><td>Broumov</td><td>1.8 km</td><td>1.9 mm</td><td>8 h</td></tr>
+      <tr><td><a href="decin.html">Decin</a></td><td><span class="verdict warn">WET</span></td><td>Děčín</td><td>2.8 km</td><td>5.6 mm</td><td>10 h</td></tr>
+      <tr><td><a href="harrachov.html">Harrachov</a></td><td><span class="verdict warn">WET</span></td><td>Harrachov</td><td>0.9 km</td><td>16.3 mm</td><td>6 h</td></tr>
+      <tr><td><a href="hruba_skala.html">Hruba Skala</a></td><td><span class="verdict warn">WET</span></td><td>Turnov</td><td>6.1 km</td><td>6.3 mm</td><td>10 h</td></tr>
+      <tr><td><a href="prachov.html">Prachov</a></td><td><span class="verdict warn">WET</span></td><td>Holenice</td><td>6.0 km</td><td>6.6 mm</td><td>8 h</td></tr>
+      <tr><td><a href="srbsko.html">Srbsko</a></td><td><span class="verdict warn">DATA STALE - treat with caution</span></td><td>Dobřichovice</td><td>10.1 km</td><td>0.1 mm</td><td>42 h</td></tr>
+      <tr><td><a href="teplice_nm.html">Teplice Nm</a></td><td><span class="verdict warn">WET</span></td><td>Teplice nad Metují Zdoňov</td><td>5.3 km</td><td>1.7 mm</td><td>8 h</td></tr>
+      <tr><td><a href="tisa.html">Tisa</a></td><td><span class="verdict warn">WET</span></td><td>Tisá</td><td>0.0 km</td><td>4.7 mm</td><td>10 h</td></tr>
     </tbody>
   </table>
   <p class="rule">Verdicts are estimates. Official rule: “Lezení je povoleno jen na suchých skalách” — climb only on dry rock. Data source: CHMI open data.</p>
+
+  <hr class="sep">
+  <section id="sandstone-rules">
+    <h2>Sandstone climbing rules (ČHS)</h2>
+    <p class="sub">The official Czech rules for climbing on sandstone — what every visitor must follow.</p>
+    <ol class="rules">
+      <li><b>Climb only on dry rock.</b> Wet or damp sandstone loses strength and is easily damaged — this is the single most important rule.</li>
+      <li><b>No chalk, magnesium or any friction powder.</b> It is not part of the sandstone tradition and lowers the value of the ascent.</li>
+      <li><b>Leave the rock unchanged.</b> Do not carve, grind or add holds; do not damage the surface with a rope — use raps or lower a partner with protection.</li>
+      <li><b>Protection must not hurt the rock.</b> Only slings (slingettes), fixed rings and bolted protection allowed. Cams, wedges, pegs and other expanding devices are banned on Czech sandstone.</li>
+      <li><b>Climb from the ground up, no pre-inspection from a rope.</b> Free-climbing only, without artificial aids; using ladders, trees or pulling on the rope is not sport climbing.</li>
+      <li><b>Respect closures and access.</b> Use only designated climbing areas and approaches; follow signs placed by landowners and nature protection.</li>
+      <li><b>Bolts and fixed gear are maintained by the local commission (OVK).</b> Treat them carefully — when top-roping, use your own carabiner at the anchor and lower off when finished.</li>
+      <li><b>Report problems.</b> Tell the local climbing commission (OVK) or administrator if you find damaged or unsafe fixed protection.</li>
+    </ol>
+    <p class="sub"><b>Grade scales:</b> routes use the Saxon scale (grade I and up, subgrades VIIa/b/c onward); boulder problems use the Fontainebleau scale (Fb). Climbing styles: On Sight (OS), Flash, Redpoint (RP), Pinkpoint (PP), Absolutely Free (AF), Top-rope (TR).</p>
+    <p class="rule">Official document: <a href="https://www.horosvaz.cz/res/archive/003422.pdf?seek=1312359965" target="_blank" rel="noopener">Pravidla lezení v pískovcových skalních oblastech v Čechách (ČHS, PDF, Czech, original)</a></p>
+  </section>
 </div>
 </body>
 </html>
