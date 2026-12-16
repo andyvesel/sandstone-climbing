@@ -24,6 +24,20 @@ import sandstone_rain as sr
 DB = "rain.db"
 OUT = "_site"
 
+# Booking.com affiliate partner ID. Insert your real 'aid' when registered;
+# '0' renders a clean non-affiliate link (no tracker).
+BOOKING_AFFILIATE_ID = "0"
+
+
+def booking_url(query):
+    """Build a Booking.com search URL, area-specific, with affiliate aid."""
+    base = "https://www.booking.com/searchresults.html"
+    if BOOKING_AFFILIATE_ID and BOOKING_AFFILIATE_ID != "0":
+        return (f"{base}?ss={query}&aid={BOOKING_AFFILIATE_ID}"
+                "&group_children=0&no_rooms=1&selected_currency=EUR")
+    return f"{base}?ss={query}"
+
+
 # per-crag content; short_text is the hero area line, area/region line.
 # placeholders mark crags needing manual fact-gathering.
 CRAG_INFO = {
@@ -56,6 +70,7 @@ CRAG_INFO = {
         "winter": ("this region is primarily a spring–autumn crag. In cold, wet months sandstone "
                    "can stay closed for days."),
         "satellite": "https://www.thecrag.com/en/climbing/czech-republic/area/338594523",
+        "booking_query": "Srbsko Czech Republic",
     },
     "hruba_skala": {
         "area": "Český ráj (Bohemian Paradise) · sandstone ‘rock town’ of towers",
@@ -146,6 +161,7 @@ CRAG_INFO = {
         "winter": ("climbing season is 1 Jul–31 Dec, so the cold months are largely off; some sectors close for birds "
                    "from late December."),
         "satellite": "https://www.thecrag.com/en/climbing/czech-republic/adrspach",
+        "booking_query": "Adrspach Czech Republic",
     },
     "teplice_nm": {
         "area": "Adršpašsko-teplické skály · sandstone valley at Teplice nad Metují",
@@ -176,6 +192,7 @@ CRAG_INFO = {
         ],
         "winter": ("season runs 1 Jul–31 Dec; winter months are largely closed to climbing here."),
         "satellite": "https://www.thecrag.com/en/climbing/czech-republic/teplice-n-metuji",
+        "booking_query": "Teplice nad Metuji Czech Republic",
     },
     "broumov": {
         "area": "Broumovské stěny · sandstone walls, Broumovsko",
@@ -236,6 +253,7 @@ CRAG_INFO = {
         ],
         "winter": ("warm-season climbing; sandstone stays closed after rain in cold months."),
         "satellite": "https://www.thecrag.com/en/climbing/czech-republic/area/247836147",
+        "booking_query": "Decin Czech Republic",
     },
     "harrachov": {
         "area": "Krkonoše (Giant Mountains) · no significant outdoor crag at Harrachov itself",
@@ -296,6 +314,7 @@ CRAG_INFO = {
         ],
         "winter": ("warm-season climbing; hard sand stays closed after rain and in cold wet months."),
         "satellite": "https://www.thecrag.com/en/climbing/czech-republic/tisa",
+        "booking_query": "Tisa Czech Republic",
     },
 }
 
@@ -443,7 +462,7 @@ TEMPLATE = """<!DOCTYPE html>
     <ul class="clean">
 {sleep_items}
     </ul>
-    <a class="btn liche" href="https://www.booking.com/searchresults.html?ss=Czechia" target="_blank" rel="noopener">See stays nearby</a>
+    <a class="btn liche" href="{booking_url}" target="_blank" rel="noopener nofollow sponsored">See stays nearby</a>
   </div>
 </section>
 
@@ -618,6 +637,8 @@ def build_one(conn, slug):
     thecrag_url = info.get(
         "satellite",
         "https://www.thecrag.com/en/climbing/czechia/")
+    # area-specific Booking query: prefer the human-readable crag name / district
+    bquery = info.get("booking_query", name)
 
     (headline, barclass, last_rain, rain24, rain72, temp,
      src_text) = _cond_block(c)
@@ -633,6 +654,7 @@ def build_one(conn, slug):
         badweather=info["badweather"],
         badweather_items=_ul(info["badweather_items"]),
         winter=info["winter"], thecrag_url=thecrag_url,
+        booking_url=booking_url(bquery),
     )
     return html, c
 
