@@ -19,6 +19,11 @@
   .ok{background:#6E7B52;color:#fff}.warn{background:#B76E2A;color:#fff}
   .rule{margin-top:22px;font-style:italic;color:#C9BCA4;font-size:.9rem}
   .sep{border:0;border-top:1px solid #4a4542;margin:40px 0 28px}
+  .head-icons{display:flex;align-items:center;gap:18px;margin:0 0 16px}
+  .head-icons svg{height:46px;width:auto;display:block}
+  .head-icons .flag{height:34px;box-shadow:0 2px 6px rgba(0,0,0,.35);border-radius:3px}
+  .head-icons .gear{opacity:.92}
+  .rule-line{display:flex;align-items:center;gap:8px;margin:0 0 6px}
   #sandstone-rules h2{color:#fff;font-size:1.35rem;margin:0 0 8px}
   section .sub{color:#C9BCA4;margin:0 0 18px;font-size:.95rem}
   ol.rules{margin:0 0 20px;padding-left:22px}
@@ -27,6 +32,22 @@
 </head>
 <body>
 <div class="wrap">
+  <div class="head-icons">
+    <svg class="flag" viewBox="0 0 120 80" role="img" aria-label="Flag of the Czech Republic">
+      <rect width="120" height="40" fill="#ffffff"/>
+      <rect y="40" width="120" height="40" fill="#D7141A"/>
+      <polygon points="0,0 52,40 0,80" fill="#11457E"/>
+    </svg>
+    <svg class="gear" viewBox="0 0 64 64" role="img" aria-label="Climbing gear">
+      <g fill="none" stroke="#C9BCA4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="24" cy="22" r="9"/>
+        <path d="M24 13 a9 9 0 0 1 9 9"/>
+        <path d="M24 13 l-2 14 -6 -2 8 0z"/>
+        <path d="M40 44 q-5 4 -12 4 t-12 -4"/>
+        <circle cx="22" cy="40" r="3" fill="#8FA276" stroke="none"/>
+      </g>
+    </svg>
+  </div>
   <h1>Czech sandstone climbing conditions</h1>
   <p class="sub">Hourly rain records from CHMI open data → drying estimates per crag.</p>
   <table>
@@ -34,15 +55,15 @@
       <tr><th>Crag</th><th>Conditions</th><th>Station</th><th>Dist.</th><th>Rain 24 h</th><th>Last rain</th></tr>
     </thead>
     <tbody>
-      <tr><td><a href="adrspach.html">Adrspach</a></td><td><span class="verdict ok">LIKELY DRY</span></td><td>Teplice nad Metují Zdoňov</td><td>3.3 km</td><td>0.0 mm</td><td>94 h</td></tr>
-      <tr><td><a href="broumov.html">Broumov</a></td><td><span class="verdict ok">DRYING ~12h</span></td><td>Broumov</td><td>1.8 km</td><td>0.0 mm</td><td>95 h</td></tr>
-      <tr><td><a href="decin.html">Decin</a></td><td><span class="verdict ok">DRYING ~12h</span></td><td>Děčín</td><td>2.8 km</td><td>0.1 mm</td><td>97 h</td></tr>
-      <tr><td><a href="harrachov.html">Harrachov</a></td><td><span class="verdict ok">DRYING ~12h</span></td><td>Harrachov</td><td>0.9 km</td><td>0.0 mm</td><td>70 h</td></tr>
-      <tr><td><a href="hruba_skala.html">Hruba Skala</a></td><td><span class="verdict ok">DRYING ~12h</span></td><td>Turnov</td><td>6.1 km</td><td>0.0 mm</td><td>91 h</td></tr>
-      <tr><td><a href="prachov.html">Prachov</a></td><td><span class="verdict ok">DRYING ~12h</span></td><td>Holenice</td><td>6.0 km</td><td>0.0 mm</td><td>93 h</td></tr>
-      <tr><td><a href="srbsko.html">Srbsko</a></td><td><span class="verdict ok">DRYING ~12h</span></td><td>Dobřichovice</td><td>10.1 km</td><td>0.0 mm</td><td>97 h</td></tr>
-      <tr><td><a href="teplice_nm.html">Teplice Nm</a></td><td><span class="verdict ok">LIKELY DRY</span></td><td>Teplice nad Metují Zdoňov</td><td>5.3 km</td><td>0.0 mm</td><td>94 h</td></tr>
-      <tr><td><a href="tisa.html">Tisa</a></td><td><span class="verdict ok">LIKELY DRY</span></td><td>Tisá</td><td>0.0 km</td><td>0.0 mm</td><td>98 h</td></tr>
+      <tr><td><a href="adrspach.html">Adrspach</a></td><td><span class="verdict warn">DATA STALE - treat with caution</span></td><td>Teplice nad Metují Zdoňov</td><td>3.3 km</td><td>0.0 mm</td><td>96 h</td></tr>
+      <tr><td><a href="broumov.html">Broumov</a></td><td><span class="verdict warn">DATA STALE - treat with caution</span></td><td>Broumov</td><td>1.8 km</td><td>0.0 mm</td><td>97 h</td></tr>
+      <tr><td><a href="decin.html">Decin</a></td><td><span class="verdict warn">DATA STALE - treat with caution</span></td><td>Děčín</td><td>2.8 km</td><td>0.1 mm</td><td>99 h</td></tr>
+      <tr><td><a href="harrachov.html">Harrachov</a></td><td><span class="verdict warn">DATA STALE - treat with caution</span></td><td>Harrachov</td><td>0.9 km</td><td>0.0 mm</td><td>72 h</td></tr>
+      <tr><td><a href="hruba_skala.html">Hruba Skala</a></td><td><span class="verdict warn">DATA STALE - treat with caution</span></td><td>Turnov</td><td>6.1 km</td><td>0.0 mm</td><td>93 h</td></tr>
+      <tr><td><a href="prachov.html">Prachov</a></td><td><span class="verdict warn">DATA STALE - treat with caution</span></td><td>Holenice</td><td>6.0 km</td><td>0.0 mm</td><td>95 h</td></tr>
+      <tr><td><a href="srbsko.html">Srbsko</a></td><td><span class="verdict warn">DATA STALE - treat with caution</span></td><td>Dobřichovice</td><td>10.1 km</td><td>0.0 mm</td><td>99 h</td></tr>
+      <tr><td><a href="teplice_nm.html">Teplice Nm</a></td><td><span class="verdict warn">DATA STALE - treat with caution</span></td><td>Teplice nad Metují Zdoňov</td><td>5.3 km</td><td>0.0 mm</td><td>96 h</td></tr>
+      <tr><td><a href="tisa.html">Tisa</a></td><td><span class="verdict warn">DATA STALE - treat with caution</span></td><td>Tisá</td><td>0.0 km</td><td>0.0 mm</td><td>100 h</td></tr>
     </tbody>
   </table>
   <p class="rule">Verdicts are estimates. Official rule: “Lezení je povoleno jen na suchých skalách” — climb only on dry rock. Data source: CHMI open data.</p>
