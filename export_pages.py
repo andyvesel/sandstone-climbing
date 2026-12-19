@@ -18,6 +18,7 @@ conservative placeholder text pending the manual fact-gathering pass.
 import os
 import sqlite3
 import sys
+import shutil
 
 import sandstone_rain as sr
 
@@ -352,6 +353,7 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>{name} — crag dossier &amp; dry-rock conditions</title>
 <meta name="description" content="Car-free sandstone climbing guide to {name}, Czechia: getting there by train, where to sleep, what to climb, current dry-rock conditions, and bad-weather plans.">
 <style>
@@ -513,7 +515,8 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Czech sandstone climbing conditions</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Czech sandstone climbing</title>
 <style>
   body{{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#2E2A29;color:#E8DFD0;line-height:1.55}}
   .wrap{{max-width:900px;margin:0 auto;padding:40px 20px}}
@@ -550,7 +553,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     </svg>
     <img class="gear" src="img/gear.png" alt="Climbing carabiners" width="700" height="69">
   </div>
-  <h1>Czech sandstone climbing conditions</h1>
+  <h1>Czech sandstone climbing</h1>
   <p class="sub">Hourly rain records from CHMI open data → drying estimates per crag.</p>
   <table>
     <thead>
@@ -736,6 +739,8 @@ def main():
     )
     with open(os.path.join(OUT, "_headers"), "w") as f:
         f.write(headers)
+
+    shutil.copy("assets/favicon.svg", os.path.join(OUT, "favicon.svg"))
 
     print(f"\nbuilt {count} pages in {OUT}/")
 
