@@ -535,7 +535,6 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   .head-icons{{display:flex;align-items:center;gap:18px;margin:0 0 16px}}
   .head-icons svg{{height:46px;width:auto;display:block}}
   .head-icons .flag{{height:34px;box-shadow:0 2px 6px rgba(0,0,0,.35);border-radius:3px}}
-  .head-icons .gear{{opacity:.92;height:38px;width:auto;border-radius:6px}}
   .rule-line{{display:flex;align-items:center;gap:8px;margin:0 0 6px}}
   #sandstone-rules h2{{color:#fff;font-size:1.35rem;margin:0 0 8px}}
   section .sub{{color:#C9BCA4;margin:0 0 18px;font-size:.95rem}}
@@ -551,7 +550,6 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
       <rect y="40" width="120" height="40" fill="#D7141A"/>
       <polygon points="0,0 52,40 0,80" fill="#11457E"/>
     </svg>
-    <img class="gear" src="img/gear.png" alt="Climbing carabiners" width="700" height="69">
   </div>
   <h1>Czech sandstone climbing</h1>
   <p class="sub">Hourly rain records from CHMI open data → drying estimates per crag.</p>
