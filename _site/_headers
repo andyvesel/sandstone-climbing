@@ -1,4 +1,13 @@
 /*
   X-Content-Type-Options: nosniff
-  Content-Type: text/html; charset=utf-8
   Cache-Control: public, max-age=3600
+/favicon.svg
+  Content-Type: image/svg+xml
+/index.html
+  Content-Type: text/html; charset=utf-8
+/*.html
+  Content-Type: text/html; charset=utf-8
+/*.png
+  Content-Type: image/png
+/*.svg
+  Content-Type: image/svg+xml

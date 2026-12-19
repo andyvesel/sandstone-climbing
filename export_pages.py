@@ -731,11 +731,23 @@ def main():
         f.write(INDEX_TEMPLATE.format(items="\n".join(index_items)))
 
     # Cloudflare Pages build-output files: charset + sensible static caching.
+    # The broad rule only sets a default for pages; binary assets that are
+    # served with a text/html content-type under nosniff are rejected by
+    # browsers (e.g. an SVG favicon), so give them their real MIME type.
     headers = (
         "/*\n"
         "  X-Content-Type-Options: nosniff\n"
-        "  Content-Type: text/html; charset=utf-8\n"
         "  Cache-Control: public, max-age=3600\n"
+        "/favicon.svg\n"
+        "  Content-Type: image/svg+xml\n"
+        "/index.html\n"
+        "  Content-Type: text/html; charset=utf-8\n"
+        "/*.html\n"
+        "  Content-Type: text/html; charset=utf-8\n"
+        "/*.png\n"
+        "  Content-Type: image/png\n"
+        "/*.svg\n"
+        "  Content-Type: image/svg+xml\n"
     )
     with open(os.path.join(OUT, "_headers"), "w") as f:
         f.write(headers)
