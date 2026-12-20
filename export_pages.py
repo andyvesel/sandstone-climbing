@@ -532,9 +532,10 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   .ok{{background:#6E7B52;color:#fff}}.warn{{background:#B76E2A;color:#fff}}
   .rule{{margin-top:22px;font-style:italic;color:#C9BCA4;font-size:.9rem}}
   .sep{{border:0;border-top:1px solid #4a4542;margin:40px 0 28px}}
-  .head-icons{{display:flex;align-items:center;gap:18px;margin:0 0 16px}}
-  .head-icons svg{{height:46px;width:auto;display:block}}
-  .head-icons .flag{{height:34px;box-shadow:0 2px 6px rgba(0,0,0,.35);border-radius:3px}}
+  .head-icons{{display:flex;align-items:center;gap:14px;margin:0 0 6px}}
+  .head-icons svg{{height:34px;width:auto;display:block;flex:none}}
+  .head-icons .flag{{border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.35)}}
+  .head-icons h1{{margin:0}}
   .rule-line{{display:flex;align-items:center;gap:8px;margin:0 0 6px}}
   #sandstone-rules h2{{color:#fff;font-size:1.35rem;margin:0 0 8px}}
   section .sub{{color:#C9BCA4;margin:0 0 18px;font-size:.95rem}}
@@ -550,8 +551,8 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
       <rect y="40" width="120" height="40" fill="#D7141A"/>
       <polygon points="0,0 52,40 0,80" fill="#11457E"/>
     </svg>
+    <h1>Czech sandstone climbing</h1>
   </div>
-  <h1>Czech sandstone climbing</h1>
   <p class="sub">Hourly rain records from CHMI open data → drying estimates per crag.</p>
   <table>
     <thead>
