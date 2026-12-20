@@ -39,22 +39,22 @@ def booking_url(query):
     return f"{base}?ss={query}"
 
 
-# Google Analytics 4 measurement ID (G-XXXXXXX). '0' = analytics disabled,
-# so no tracking snippet is emitted at all.
-GA_MEASUREMENT_ID = "0"
+# Google Analytics 4 measurement ID (G-XXXXXXX).
+GA_MEASUREMENT_ID = "G-Y828SJXJWW"
 
 
 def ga_snippet():
-    """GA4 loader markup, or an empty string while the ID is a placeholder."""
+    """GA4 loader markup embedded into <head> of every page."""
     if not GA_MEASUREMENT_ID or GA_MEASUREMENT_ID == "0":
         return ""
     return (
         '<!-- Google tag (gtag.js) -->\n'
-        f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>\n'
+        '<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>\n' % GA_MEASUREMENT_ID +
         '<script>\n'
         '  window.dataLayer = window.dataLayer || [];\n'
         '  function gtag(){dataLayer.push(arguments);}\n'
-        f'  gtag("config", "{GA_MEASUREMENT_ID}");\n'
+        '  gtag("js", new Date());\n'
+        '  gtag("config", "%s");\n' % GA_MEASUREMENT_ID +
         '</script>'
     )
 
