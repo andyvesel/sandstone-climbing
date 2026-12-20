@@ -39,6 +39,26 @@ def booking_url(query):
     return f"{base}?ss={query}"
 
 
+# Google Analytics 4 measurement ID (G-XXXXXXX). '0' = analytics disabled,
+# so no tracking snippet is emitted at all.
+GA_MEASUREMENT_ID = "0"
+
+
+def ga_snippet():
+    """GA4 loader markup, or an empty string while the ID is a placeholder."""
+    if not GA_MEASUREMENT_ID or GA_MEASUREMENT_ID == "0":
+        return ""
+    return (
+        '<!-- Google tag (gtag.js) -->\n'
+        f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>\n'
+        '<script>\n'
+        '  window.dataLayer = window.dataLayer || [];\n'
+        '  function gtag(){dataLayer.push(arguments);}\n'
+        f'  gtag("config", "{GA_MEASUREMENT_ID}");\n'
+        '</script>'
+    )
+
+
 # per-crag content; short_text is the hero area line, area/region line.
 # placeholders mark crags needing manual fact-gathering.
 CRAG_INFO = {
@@ -406,6 +426,7 @@ TEMPLATE = """<!DOCTYPE html>
   .home-link span{{font-size:1.1rem;line-height:1}}
   .home-link:hover{{background:var(--rock-deep);color:#fff;border-color:var(--lichen)}}
 </style>
+{ga}
 </head>
 <body>
 
@@ -542,6 +563,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   ol.rules{{margin:0 0 20px;padding-left:22px}}
   ol.rules li{{margin:10px 0;padding-left:4px;line-height:1.6}}
 </style>
+{ga}
 </head>
 <body>
 <div class="wrap">
@@ -669,7 +691,7 @@ def build_one(conn, slug):
         badweather=info["badweather"],
         badweather_items=_ul(info["badweather_items"]),
         winter=info["winter"], thecrag_url=thecrag_url,
-        booking_url=booking_url(bquery),
+        booking_url=booking_url(bquery), ga=ga_snippet(),
     )
     return html, c
 
@@ -727,7 +749,7 @@ def main():
         count += 1
 
     with open(os.path.join(OUT, "index.html"), "w") as f:
-        f.write(INDEX_TEMPLATE.format(items="\n".join(index_items)))
+        f.write(INDEX_TEMPLATE.format(items="\n".join(index_items), ga=ga_snippet()))
 
     # Cloudflare Pages build-output files: charset + sensible static caching.
     # The broad rule only sets a default for pages; binary assets that are
