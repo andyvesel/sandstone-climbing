@@ -418,8 +418,15 @@ TEMPLATE = """<!DOCTYPE html>
   .winter{{background:#f0f4ea;border-left:4px solid var(--lichen);padding:12px 16px;border-radius:6px;font-size:.92rem}}
   a{{color:var(--lichen);text-decoration-color:var(--liche-light)}}
   a:hover{{color:var(--clay)}}
-  footer{{background:var(--rock-deep);color:var(--sand);padding:26px 0;font-size:.85rem}}
-  footer .src{{color:var(--lichen-light);font-size:.78rem;margin-top:8px}}
+  footer{{background:var(--rock-deep);color:var(--sand);padding:30px 0;margin-top:36px;font-size:.85rem}}
+  footer .foot-grid{{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}}
+  footer h3{{margin:0 0 8px;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--lichen-light)}}
+  footer p{{margin:0 0 8px;line-height:1.5}}
+  footer ul{{list-style:none;margin:0;padding:0}}
+  footer li{{margin:4px 0}}
+  footer a{{color:var(--sand);text-decoration-color:var(--lichen)}}
+  footer a:hover{{color:#fff}}
+  @media (max-width:640px){{ footer .foot-grid{{grid-template-columns:1fr}} }}
   @media (max-width:520px){{ .cond .facts{{grid-template-columns:repeat(2,1fr)}} }}
   @media (prefers-reduced-motion:reduce){{ html{{scroll-behavior:auto}} }}
   .home-link{{position:fixed;top:14px;left:16px;z-index:50;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:rgba(42,38,36,.72);color:var(--sand);text-decoration:none;font-size:.86rem;font-weight:600;border:1px solid rgba(233,223,208,.35);backdrop-filter:blur(4px)}}
@@ -521,8 +528,26 @@ TEMPLATE = """<!DOCTYPE html>
 
 <footer>
   <div class="wrap">
-    <p>Sandstone crag dossier · <b>{name}</b>. Conditions from CHMI open data (hourly precipitation). Verdicts are estimates — always climb only on dry rock.</p>
-    <p class="src">Data source: CHMI open data (opendata.chmi.cz). Routes and closures via theCrag. Travel via IDOS.</p>
+    <div class="foot-grid">
+      <div>
+        <h3>About</h3>
+        <p>Dry-rock conditions for <b>{name}</b> and other Czech sandstone crags, based on hourly CHMI rainfall records. Verdicts are estimates — always climb only on dry rock.</p>
+      </div>
+      <div>
+        <h3>Sources</h3>
+        <ul>
+          <li><a href="https://opendata.chmi.cz/" target="_blank" rel="noopener">CHMI open data</a> — precipitation</li>
+          <li><a href="https://www.thecrag.com/" target="_blank" rel="noopener">theCrag</a> — routes &amp; closures</li>
+          <li><a href="https://www.horosvaz.cz/" target="_blank" rel="noopener">ČHS rules</a> — sandstone ethics</li>
+          <li><a href="https://idos.cz/" target="_blank" rel="noopener">IDOS</a> — trains &amp; buses</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <p>Information only, no warranty. Climbing is at your own risk.</p>
+        <p>© 2026 Czech sandstone climbing · MIT</p>
+      </div>
+    </div>
   </div>
 </footer>
 
@@ -562,6 +587,15 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   section .sub{{color:#C9BCA4;margin:0 0 18px;font-size:.95rem}}
   ol.rules{{margin:0 0 20px;padding-left:22px}}
   ol.rules li{{margin:10px 0;padding-left:4px;line-height:1.6}}
+  footer{{background:#252221;color:#C9BCA4;padding:30px 0;margin-top:36px;font-size:.85rem}}
+  footer .foot-grid{{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}}
+  footer h3{{margin:0 0 8px;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:#8FA276}}
+  footer p{{margin:0 0 8px;line-height:1.5}}
+  footer ul{{list-style:none;margin:0;padding:0}}
+  footer li{{margin:4px 0}}
+  footer a{{color:#E8DFD0;font-weight:400;text-decoration-color:#8FA276}}
+  footer a:hover{{color:#fff}}
+  @media (max-width:640px){{ footer .foot-grid{{grid-template-columns:1fr}} }}
 </style>
 {ga}
 </head>
@@ -604,6 +638,30 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     <p class="rule">Official document: <a href="https://www.horosvaz.cz/res/archive/003422.pdf?seek=1312359965" target="_blank" rel="noopener">Pravidla lezení v pískovcových skalních oblastech v Čechách (ČHS, PDF, Czech, original)</a></p>
   </section>
 </div>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>About</h3>
+        <p>Dry-rock conditions for Czech sandstone crags, based on hourly CHMI rainfall records. Verdicts are estimates — always climb only on dry rock.</p>
+      </div>
+      <div>
+        <h3>Sources</h3>
+        <ul>
+          <li><a href="https://opendata.chmi.cz/" target="_blank" rel="noopener">CHMI open data</a> — precipitation</li>
+          <li><a href="https://www.thecrag.com/" target="_blank" rel="noopener">theCrag</a> — routes &amp; closures</li>
+          <li><a href="https://www.horosvaz.cz/" target="_blank" rel="noopener">ČHS rules</a> — sandstone ethics</li>
+          <li><a href="https://idos.cz/" target="_blank" rel="noopener">IDOS</a> — trains &amp; buses</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <p>Information only, no warranty. Climbing is at your own risk.</p>
+        <p>© 2026 Czech sandstone climbing · MIT</p>
+      </div>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
 """

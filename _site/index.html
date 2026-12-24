@@ -29,6 +29,15 @@
   section .sub{color:#C9BCA4;margin:0 0 18px;font-size:.95rem}
   ol.rules{margin:0 0 20px;padding-left:22px}
   ol.rules li{margin:10px 0;padding-left:4px;line-height:1.6}
+  footer{background:#252221;color:#C9BCA4;padding:30px 0;margin-top:36px;font-size:.85rem}
+  footer .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+  footer h3{margin:0 0 8px;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:#8FA276}
+  footer p{margin:0 0 8px;line-height:1.5}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer li{margin:4px 0}
+  footer a{color:#E8DFD0;font-weight:400;text-decoration-color:#8FA276}
+  footer a:hover{color:#fff}
+  @media (max-width:640px){ footer .foot-grid{grid-template-columns:1fr} }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y828SJXJWW"></script>
@@ -55,15 +64,15 @@
       <tr><th>Crag</th><th>Conditions</th><th>Station</th><th>Dist.</th><th>Rain 24 h</th><th>Last rain</th></tr>
     </thead>
     <tbody>
-      <tr><td><a href="adrspach.html">Adrspach</a></td><td><span class="verdict warn">WET</span></td><td>Teplice nad Metují Zdoňov</td><td>3.3 km</td><td>0.8 mm</td><td>1 h</td></tr>
-      <tr><td><a href="broumov.html">Broumov</a></td><td><span class="verdict warn">WET</span></td><td>Broumov</td><td>1.8 km</td><td>1.6 mm</td><td>1 h</td></tr>
-      <tr><td><a href="decin.html">Decin</a></td><td><span class="verdict warn">WET</span></td><td>Děčín</td><td>2.8 km</td><td>3.1 mm</td><td>1 h</td></tr>
-      <tr><td><a href="harrachov.html">Harrachov</a></td><td><span class="verdict warn">WET</span></td><td>Harrachov</td><td>0.9 km</td><td>9.9 mm</td><td>1 h</td></tr>
-      <tr><td><a href="hruba_skala.html">Hruba Skala</a></td><td><span class="verdict warn">WET</span></td><td>Turnov</td><td>6.1 km</td><td>4.9 mm</td><td>1 h</td></tr>
-      <tr><td><a href="prachov.html">Prachov</a></td><td><span class="verdict warn">WET</span></td><td>Holenice</td><td>6.0 km</td><td>5.3 mm</td><td>1 h</td></tr>
-      <tr><td><a href="srbsko.html">Srbsko</a></td><td><span class="verdict warn">WET</span></td><td>Dobřichovice</td><td>10.1 km</td><td>2.1 mm</td><td>2 h</td></tr>
-      <tr><td><a href="teplice_nm.html">Teplice Nm</a></td><td><span class="verdict warn">WET</span></td><td>Teplice nad Metují Zdoňov</td><td>5.3 km</td><td>0.8 mm</td><td>1 h</td></tr>
-      <tr><td><a href="tisa.html">Tisa</a></td><td><span class="verdict warn">WET</span></td><td>Tisá</td><td>0.0 km</td><td>2.0 mm</td><td>3 h</td></tr>
+      <tr><td><a href="adrspach.html">Adrspach</a></td><td><span class="verdict warn">WET</span></td><td>Teplice nad Metují Zdoňov</td><td>3.3 km</td><td>0.8 mm</td><td>5 h</td></tr>
+      <tr><td><a href="broumov.html">Broumov</a></td><td><span class="verdict warn">WET</span></td><td>Broumov</td><td>1.8 km</td><td>1.6 mm</td><td>5 h</td></tr>
+      <tr><td><a href="decin.html">Decin</a></td><td><span class="verdict warn">WET</span></td><td>Děčín</td><td>2.8 km</td><td>3.1 mm</td><td>5 h</td></tr>
+      <tr><td><a href="harrachov.html">Harrachov</a></td><td><span class="verdict warn">WET</span></td><td>Harrachov</td><td>0.9 km</td><td>9.9 mm</td><td>5 h</td></tr>
+      <tr><td><a href="hruba_skala.html">Hruba Skala</a></td><td><span class="verdict warn">WET</span></td><td>Turnov</td><td>6.1 km</td><td>4.9 mm</td><td>5 h</td></tr>
+      <tr><td><a href="prachov.html">Prachov</a></td><td><span class="verdict warn">WET</span></td><td>Holenice</td><td>6.0 km</td><td>5.3 mm</td><td>5 h</td></tr>
+      <tr><td><a href="srbsko.html">Srbsko</a></td><td><span class="verdict warn">WET</span></td><td>Dobřichovice</td><td>10.1 km</td><td>2.1 mm</td><td>6 h</td></tr>
+      <tr><td><a href="teplice_nm.html">Teplice Nm</a></td><td><span class="verdict warn">WET</span></td><td>Teplice nad Metují Zdoňov</td><td>5.3 km</td><td>0.8 mm</td><td>5 h</td></tr>
+      <tr><td><a href="tisa.html">Tisa</a></td><td><span class="verdict warn">WET</span></td><td>Tisá</td><td>0.0 km</td><td>2.0 mm</td><td>7 h</td></tr>
     </tbody>
   </table>
   <p class="rule">Verdicts are estimates. Official rule: “Lezení je povoleno jen na suchých skalách” — climb only on dry rock. Data source: CHMI open data.</p>
@@ -86,5 +95,29 @@
     <p class="rule">Official document: <a href="https://www.horosvaz.cz/res/archive/003422.pdf?seek=1312359965" target="_blank" rel="noopener">Pravidla lezení v pískovcových skalních oblastech v Čechách (ČHS, PDF, Czech, original)</a></p>
   </section>
 </div>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>About</h3>
+        <p>Dry-rock conditions for Czech sandstone crags, based on hourly CHMI rainfall records. Verdicts are estimates — always climb only on dry rock.</p>
+      </div>
+      <div>
+        <h3>Sources</h3>
+        <ul>
+          <li><a href="https://opendata.chmi.cz/" target="_blank" rel="noopener">CHMI open data</a> — precipitation</li>
+          <li><a href="https://www.thecrag.com/" target="_blank" rel="noopener">theCrag</a> — routes &amp; closures</li>
+          <li><a href="https://www.horosvaz.cz/" target="_blank" rel="noopener">ČHS rules</a> — sandstone ethics</li>
+          <li><a href="https://idos.cz/" target="_blank" rel="noopener">IDOS</a> — trains &amp; buses</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <p>Information only, no warranty. Climbing is at your own risk.</p>
+        <p>© 2026 Czech sandstone climbing · MIT</p>
+      </div>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
