@@ -418,9 +418,9 @@ TEMPLATE = """<!DOCTYPE html>
   .winter{{background:#f0f4ea;border-left:4px solid var(--lichen);padding:12px 16px;border-radius:6px;font-size:.92rem}}
   a{{color:var(--lichen);text-decoration-color:var(--liche-light)}}
   a:hover{{color:var(--clay)}}
-  footer{{background:var(--rock-deep);color:var(--sand);padding:30px 0;margin-top:36px;font-size:.85rem}}
+  footer{{background:var(--rock-deep);color:var(--sand);padding:30px 0;margin-top:36px;font-size:.78rem}}
   footer .foot-grid{{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}}
-  footer h3{{margin:0 0 8px;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--lichen-light)}}
+  footer h3{{margin:0 0 8px;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--lichen-light)}}
   footer p{{margin:0 0 8px;line-height:1.5}}
   footer ul{{list-style:none;margin:0;padding:0}}
   footer li{{margin:4px 0}}
@@ -587,9 +587,9 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   section .sub{{color:#C9BCA4;margin:0 0 18px;font-size:.95rem}}
   ol.rules{{margin:0 0 20px;padding-left:22px}}
   ol.rules li{{margin:10px 0;padding-left:4px;line-height:1.6}}
-  footer{{background:#252221;color:#C9BCA4;padding:30px 0;margin-top:36px;font-size:.85rem}}
+  footer{{background:#252221;color:#C9BCA4;padding:30px 0;margin-top:36px;font-size:.78rem}}
   footer .foot-grid{{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}}
-  footer h3{{margin:0 0 8px;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:#8FA276}}
+  footer h3{{margin:0 0 8px;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:#8FA276}}
   footer p{{margin:0 0 8px;line-height:1.5}}
   footer ul{{list-style:none;margin:0;padding:0}}
   footer li{{margin:4px 0}}
