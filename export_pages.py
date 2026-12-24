@@ -584,7 +584,13 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   .head-icons h1{{margin:0}}
   .rule-line{{display:flex;align-items:center;gap:8px;margin:0 0 6px}}
   #sandstone-rules h2{{color:#fff;font-size:1.35rem;margin:0 0 8px}}
-  section .sub{{color:#C9BCA4;margin:0 0 18px;font-size:.95rem}}
+  #sandstone-rules summary{{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;user-select:none}}
+  #sandstone-rules summary::-webkit-details-marker{{display:none}}
+  #sandstone-rules summary::before{{content:"▸";color:#8FA276;font-size:1.15rem;line-height:1;display:inline-block;transition:transform .15s}}
+  #sandstone-rules[open] summary::before{{transform:rotate(90deg)}}
+  #sandstone-rules summary h2{{margin:0}}
+  #sandstone-rules[open] summary{{margin-bottom:8px}}
+  #sandstone-rules .sub{{color:#C9BCA4;margin:0 0 18px;font-size:.95rem}}
   ol.rules{{margin:0 0 20px;padding-left:22px}}
   ol.rules li{{margin:10px 0;padding-left:4px;line-height:1.6}}
   footer{{background:#252221;color:#C9BCA4;padding:30px 0;margin-top:36px;font-size:.78rem}}
@@ -621,8 +627,8 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   <p class="rule">Verdicts are estimates. Official rule: “Lezení je povoleno jen na suchých skalách” — climb only on dry rock. Data source: CHMI open data.</p>
 
   <hr class="sep">
-  <section id="sandstone-rules">
-    <h2>Sandstone climbing rules (ČHS)</h2>
+  <details id="sandstone-rules" open>
+    <summary><h2>Sandstone climbing rules (ČHS)</h2></summary>
     <p class="sub">The official Czech rules for climbing on sandstone — what every visitor must follow.</p>
     <ol class="rules">
       <li><b>Climb only on dry rock.</b> Wet or damp sandstone loses strength and is easily damaged — this is the single most important rule.</li>
@@ -636,7 +642,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     </ol>
     <p class="sub"><b>Grade scales:</b> routes use the Saxon scale (grade I and up, subgrades VIIa/b/c onward); boulder problems use the Fontainebleau scale (Fb). Climbing styles: On Sight (OS), Flash, Redpoint (RP), Pinkpoint (PP), Absolutely Free (AF), Top-rope (TR).</p>
     <p class="rule">Official document: <a href="https://www.horosvaz.cz/res/archive/003422.pdf?seek=1312359965" target="_blank" rel="noopener">Pravidla lezení v pískovcových skalních oblastech v Čechách (ČHS, PDF, Czech, original)</a></p>
-  </section>
+  </details>
 </div>
 <footer>
   <div class="wrap">
