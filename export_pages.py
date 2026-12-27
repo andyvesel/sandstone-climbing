@@ -433,8 +433,8 @@ TEMPLATE = """<!DOCTYPE html>
   .home-link span{{font-size:1.1rem;line-height:1}}
   .home-link:hover{{background:var(--rock-deep);color:#fff;border-color:var(--lichen)}}
   .donate{{position:relative;margin-top:16px;font-size:.8rem;font-family:inherit}}
-  .donate-btn{{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:#6E7B52;color:#fff;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);backdrop-filter:blur(4px)}}
-  .donate-btn:hover{{background:#55603f;color:#fff}}
+  .donate-btn{{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:#3a3634;color:#fff;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);backdrop-filter:blur(4px)}}
+  .donate-btn:hover{{background:#4a4542;color:#fff}}
   .donate-btn .heart{{color:#e0342a}}
   .donate-pop{{position:absolute;left:0;bottom:calc(100% + 8px);width:260px;background:#2E2A29;color:#E8DFD0;border:1px solid #4a4542;border-radius:10px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.4)}}
   .donate-pop h3{{margin:0 0 6px;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#8FA276}}
@@ -638,8 +638,8 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   footer a:hover{{color:#fff}}
   @media (max-width:640px){{ footer .foot-grid{{grid-template-columns:1fr}} }}
   .donate{{position:relative;margin-top:16px;font-size:.8rem;font-family:inherit}}
-  .donate-btn{{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:#6E7B52;color:#fff;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);backdrop-filter:blur(4px)}}
-  .donate-btn:hover{{background:#55603f;color:#fff}}
+  .donate-btn{{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:#3a3634;color:#fff;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);backdrop-filter:blur(4px)}}
+  .donate-btn:hover{{background:#4a4542;color:#fff}}
   .donate-btn .heart{{color:#e0342a}}
   .donate-pop{{position:absolute;left:0;bottom:calc(100% + 8px);width:260px;background:#2E2A29;color:#E8DFD0;border:1px solid #4a4542;border-radius:10px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.4)}}
   .donate-pop h3{{margin:0 0 6px;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#8FA276}}
