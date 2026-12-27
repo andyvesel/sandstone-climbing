@@ -432,6 +432,14 @@ TEMPLATE = """<!DOCTYPE html>
   .home-link{{position:fixed;top:14px;left:16px;z-index:50;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:rgba(42,38,36,.72);color:var(--sand);text-decoration:none;font-size:.86rem;font-weight:600;border:1px solid rgba(233,223,208,.35);backdrop-filter:blur(4px)}}
   .home-link span{{font-size:1.1rem;line-height:1}}
   .home-link:hover{{background:var(--rock-deep);color:#fff;border-color:var(--lichen)}}
+  .donate{{position:fixed;right:16px;bottom:16px;z-index:100;font-size:.8rem;font-family:inherit}}
+  .donate-btn{{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid rgba(233,223,208,.35);background:rgba(46,42,41,.92);color:#E8DFD0;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);backdrop-filter:blur(4px)}}
+  .donate-btn:hover{{background:#6E7B52;color:#fff}}
+  .donate-pop{{position:absolute;right:0;bottom:calc(100% + 8px);width:260px;background:#2E2A29;color:#E8DFD0;border:1px solid #4a4542;border-radius:10px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.4)}}
+  .donate-pop h3{{margin:0 0 6px;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#8FA276}}
+  .donate-pop code{{display:block;word-break:break-all;font-size:.72rem;line-height:1.45;background:#1f1c1b;border-radius:6px;padding:8px;color:#E8DFD0;user-select:all}}
+  .donate-copy{{margin-top:8px;width:100%;padding:7px 10px;border-radius:8px;border:0;background:#6E7B52;color:#fff;font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer}}
+  .donate-copy:hover{{background:#55603f}}
 </style>
 {ga}
 </head>
@@ -550,7 +558,33 @@ TEMPLATE = """<!DOCTYPE html>
     </div>
   </div>
 </footer>
-
+<div class="donate" id="donate">
+  <button class="donate-btn" type="button" aria-expanded="false">₿ Donate</button>
+  <div class="donate-pop" hidden>
+    <h3>Bitcoin (BTC)</h3>
+    <code id="btc-addr">bc1qyl855jqzewsewlrpz0zvd4z369vc563vtapfdy</code>
+    <button class="donate-copy" type="button">Copy address</button>
+  </div>
+</div>
+<script>
+(function(){{
+  var d = document.getElementById('donate');
+  var b = d.querySelector('.donate-btn');
+  var p = d.querySelector('.donate-pop');
+  var c = d.querySelector('.donate-copy');
+  b.addEventListener('click', function(){{
+    p.hidden = !p.hidden;
+    b.setAttribute('aria-expanded', String(!p.hidden));
+  }});
+  c.addEventListener('click', function(){{
+    var addr = document.getElementById('btc-addr').textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(addr).then(function(){{
+      c.textContent = 'Copied!';
+      setTimeout(function(){{ c.textContent = 'Copy address'; }}, 1600);
+    }});
+  }});
+}})();
+</script>
 </body>
 </html>
 """
@@ -602,6 +636,14 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   footer a{{color:#E8DFD0;font-weight:400;text-decoration-color:#8FA276}}
   footer a:hover{{color:#fff}}
   @media (max-width:640px){{ footer .foot-grid{{grid-template-columns:1fr}} }}
+  .donate{{position:fixed;right:16px;bottom:16px;z-index:100;font-size:.8rem;font-family:inherit}}
+  .donate-btn{{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid rgba(233,223,208,.35);background:rgba(46,42,41,.92);color:#E8DFD0;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);backdrop-filter:blur(4px)}}
+  .donate-btn:hover{{background:#6E7B52;color:#fff}}
+  .donate-pop{{position:absolute;right:0;bottom:calc(100% + 8px);width:260px;background:#2E2A29;color:#E8DFD0;border:1px solid #4a4542;border-radius:10px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.4)}}
+  .donate-pop h3{{margin:0 0 6px;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#8FA276}}
+  .donate-pop code{{display:block;word-break:break-all;font-size:.72rem;line-height:1.45;background:#1f1c1b;border-radius:6px;padding:8px;color:#E8DFD0;user-select:all}}
+  .donate-copy{{margin-top:8px;width:100%;padding:7px 10px;border-radius:8px;border:0;background:#6E7B52;color:#fff;font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer}}
+  .donate-copy:hover{{background:#55603f}}
 </style>
 {ga}
 </head>
@@ -668,6 +710,33 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     </div>
   </div>
 </footer>
+<div class="donate" id="donate">
+  <button class="donate-btn" type="button" aria-expanded="false">₿ Donate</button>
+  <div class="donate-pop" hidden>
+    <h3>Bitcoin (BTC)</h3>
+    <code id="btc-addr">bc1qyl855jqzewsewlrpz0zvd4z369vc563vtapfdy</code>
+    <button class="donate-copy" type="button">Copy address</button>
+  </div>
+</div>
+<script>
+(function(){{
+  var d = document.getElementById('donate');
+  var b = d.querySelector('.donate-btn');
+  var p = d.querySelector('.donate-pop');
+  var c = d.querySelector('.donate-copy');
+  b.addEventListener('click', function(){{
+    p.hidden = !p.hidden;
+    b.setAttribute('aria-expanded', String(!p.hidden));
+  }});
+  c.addEventListener('click', function(){{
+    var addr = document.getElementById('btc-addr').textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(addr).then(function(){{
+      c.textContent = 'Copied!';
+      setTimeout(function(){{ c.textContent = 'Copy address'; }}, 1600);
+    }});
+  }});
+}})();
+</script>
 </body>
 </html>
 """
