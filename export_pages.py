@@ -555,6 +555,7 @@ TEMPLATE = """<!DOCTYPE html>
         <h3>Legal</h3>
         <p>Information only, no warranty. Climbing is at your own risk.</p>
         <p>© 2026 Czech sandstone climbing · MIT</p>
+        <p><a href="contact.html">Contact</a></p>
       </div>
     </div>
     <div class="donate" id="donate">
@@ -708,6 +709,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
         <h3>Legal</h3>
         <p>Information only, no warranty. Climbing is at your own risk.</p>
         <p>© 2026 Czech sandstone climbing · MIT</p>
+        <p><a href="contact.html">Contact</a></p>
       </div>
     </div>
     <div class="donate" id="donate">
@@ -737,6 +739,71 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
       setTimeout(function(){{ c.textContent = 'Copy address'; }}, 1600);
     }});
   }});
+}})();
+</script>
+</body>
+</html>
+"""
+
+
+CONTACT_TEMPLATE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Contact — Czech sandstone climbing</title>
+<style>
+  body{{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#2E2A29;color:#E8DFD0;line-height:1.55}}
+  .wrap{{max-width:640px;margin:0 auto;padding:40px 20px}}
+  a{{color:#E8DFD0;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px;text-decoration-color:#8FA276;font-weight:600}}
+  a:hover{{color:#fff;text-decoration-color:#6E7B52}}
+  h1{{font-size:2rem;margin:0 0 6px;color:#fff}}
+  p.sub{{color:#8FA276;margin:0 0 26px}}
+  form{{display:flex;flex-direction:column;gap:14px;background:#3a3634;border:1px solid #4a4542;border-radius:12px;padding:18px}}
+  label{{display:block;font-size:.8rem;color:#C9BCA4;margin-bottom:4px}}
+  input,textarea{{width:100%;box-sizing:border-box;padding:10px 12px;background:#2E2A29;border:1px solid #4a4542;border-radius:8px;color:#E8DFD0;font-family:inherit;font-size:.95rem}}
+  input:focus,textarea:focus{{outline:2px solid #6E7B52;border-color:#6E7B52}}
+  textarea{{resize:vertical;min-height:120px}}
+  button{{padding:10px 18px;border-radius:999px;border:0;background:#6E7B52;color:#fff;font-family:inherit;font-size:.9rem;font-weight:600;cursor:pointer}}
+  button:hover{{background:#55603f}}
+  .sent{{background:#2f3a26;border:1px solid #6E7B52;border-radius:10px;padding:12px 14px;margin:0 0 18px;color:#d7e6c5}}
+</style>
+{ga}
+</head>
+<body>
+<div class="wrap">
+  <p class="sub"><a href="index.html">‹ Back to all crags</a></p>
+  <h1>Contact</h1>
+  <p class="sub">Questions, feedback, or a closure that should be listed? Drop a line.</p>
+  <div class="sent" id="sent" hidden>Thanks! Your message has been sent.</div>
+  <form action="https://formsubmit.co/andrei@veselov.cc" method="POST">
+    <input type="hidden" name="_subject" value="Contact form — sandstone-czech.fyi">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://sandstone-czech.fyi/contact.html?sent=1">
+    <input type="text" name="_honey" style="display:none" aria-hidden="true" tabindex="-1" autocomplete="off">
+    <div>
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" required maxlength="120">
+    </div>
+    <div>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required maxlength="160">
+    </div>
+    <div>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="6" required maxlength="4000"></textarea>
+    </div>
+    <div><button type="submit">Send message</button></div>
+  </form>
+</div>
+<script>
+(function(){{
+  if (location.search.indexOf('sent=1') !== -1) {{
+    var el = document.getElementById('sent');
+    if (el) el.hidden = false;
+  }}
 }})();
 </script>
 </body>
@@ -885,6 +952,9 @@ def main():
 
     with open(os.path.join(OUT, "index.html"), "w") as f:
         f.write(INDEX_TEMPLATE.format(items="\n".join(index_items), ga=ga_snippet()))
+
+    with open(os.path.join(OUT, "contact.html"), "w") as f:
+        f.write(CONTACT_TEMPLATE.format(ga=ga_snippet()))
 
     # Cloudflare Pages build-output files: charset + sensible static caching.
     # The broad rule only sets a default for pages; binary assets that are
