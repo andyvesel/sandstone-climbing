@@ -598,7 +598,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Czech sandstone climbing / How dry the rock is?</title>
+<title>Czech sandstone climbing · How dry the rock is?</title>
 <style>
   body{{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#2E2A29;color:#E8DFD0;line-height:1.55}}
   .wrap{{max-width:900px;margin:0 auto;padding:40px 20px}}
@@ -617,7 +617,10 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   .head-icons{{display:flex;align-items:center;gap:14px;margin:0 0 6px}}
   .head-icons svg{{height:34px;width:auto;display:block;flex:none}}
   .head-icons .flag{{border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.35)}}
-  .head-icons h1{{margin:0}}
+  .head-icons h1{{margin:0;font-weight:300;letter-spacing:-.01em}}
+  .site-title{{color:#fff}}
+  .title-sep{{display:inline-block;width:1px;height:.8em;background:#8FA276;margin:0 14px;vertical-align:-.05em}}
+  .site-tagline{{color:#C9BCA4;font-weight:300;font-size:.82em}}
   .rule-line{{display:flex;align-items:center;gap:8px;margin:0 0 6px}}
   #sandstone-rules h2{{color:#fff;font-size:1.35rem;margin:0 0 8px}}
   #sandstone-rules summary{{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;user-select:none}}
@@ -658,7 +661,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
       <rect y="40" width="120" height="40" fill="#D7141A"/>
       <polygon points="0,0 52,40 0,80" fill="#11457E"/>
     </svg>
-    <h1>Czech sandstone climbing / How dry the rock is?</h1>
+    <h1><span class="site-title">Czech sandstone climbing</span><span class="title-sep" aria-hidden="true"></span><span class="site-tagline">How dry the rock is?</span></h1>
   </div>
   <p class="sub">Hourly rain records from CHMI open data → drying estimates per crag.</p>
   <table>
