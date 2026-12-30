@@ -340,6 +340,59 @@ CRAG_INFO = {
 }
 
 
+# Campsite notes per crag slug. Most Czech campsites run May–September only —
+# check opening dates before relying on them.
+CAMPSITES = {
+    "srbsko": [
+        "Camp Srbsko — riverside camp directly in the village, short walk to the crag base.",
+        "Autokemp Karlštejn — larger campsite with cabins, ~3 km down the valley.",
+        "Kemp Ostrov (Zadní Třebaň) — island campsite on the Berounka, ~6 km up the valley.",
+    ],
+    "hruba_skala": [
+        "Autocamp Sedmihorky — the main Český ráj campsite, ~9 km from Hrubá Skála (cabins, restaurant, swimming).",
+        "Camping v Ráji – Palda (Rovensko pod Troskami) — campsite below Trosky castle.",
+        "Bezkempu Hrubá Skála — small site in Hrubá Skála, pitches from ~250 CZK/night.",
+        "Autocamp Semín pod Troskami, Camping Dolánky, Tábořiště Svitačka — smaller tent sites around Turnov.",
+    ],
+    "prachov": [
+        "Autocamp Jinolice — campsite by the Jinolice ponds, a few minutes' walk to Prachov Rocks (pitches, cabins, swimming).",
+        "Kemp Prachovská osma — campsite close to the rocks.",
+        "Chatový tábor Jinolice — cabins by the ponds.",
+    ],
+    "adrspach": [
+        "Autokemp Bučnice (Teplice nad Metují) — valley camp between the Teplice and Adršpach rocks, ~4 km from Adršpach; open 1 May–30 Sep.",
+        "Kemp Stránský (Dolní Adršpach) — small campsite in the village, ~10 min from the rocks.",
+        "Autokemp Loděnice (Zdoňov) — campsite with cabins ~5 km away.",
+        "Caravanparking Adršpach — camper pitches in Dolní Adršpach.",
+    ],
+    "teplice_nm": [
+        "Autokemp Bučnice — ~300 m from the Teplice Rocks entrance, ~4 ha by the Metuje river; open 1 May–30 Sep.",
+        "Autokemp Loděnice (Zdoňov) — campsite with 33 cabins close to Teplice.",
+        "Kemp Stránský (Dolní Adršpach) — small camp ~4 km away.",
+    ],
+    "broumov": [
+        "Aerocamp Broumov — campsite on the airfield under Broumovské stěny, pitches and caravans, year-round.",
+        "Kemp u Zámku Meziměstí — family campsite ~10 km from Broumov.",
+        "Autokemp Bučnice (Teplice nad Metují) — larger camp ~12 km away.",
+    ],
+    "decin": [
+        "Kemp Děčín — the town's main campsite, easy access by public transport.",
+        "Kemp Formule Děčín — campsite on the edge of Děčín.",
+        "Kemp Mezní Louka — in the heart of České Švýcarsko national park (~20 km north).",
+        "Kemp a koupaliště Jetřichovice — campsite by the swimming pool in Jetřichovice.",
+    ],
+    "harrachov": [
+        "Camping Jiskra Harrachov — year-round campsite with pitches and cabins.",
+        "Autokemp Harrachov — town campsite with restaurant and Wi-Fi.",
+    ],
+    "tisa": [
+        "Camp Tisá — small campsite near Tiské stěny (pitches, basic facilities, pets welcome).",
+        "Kemp Děčín — ~13 km away in Děčín.",
+        "Kemp Mezní Louka — ~15 km north in the national park.",
+    ],
+}
+
+
 def _placeholder_info(name):
     return {
         "area": "Czech sandstone · see region page",
@@ -396,6 +449,7 @@ TEMPLATE = """<!DOCTYPE html>
   section{{background:#fff;border-bottom:1px solid var(--line);padding:30px 0}}
   section h2{{font-size:1.25rem;margin:0 0 6px;color:var(--rock)}}
   section .lead{{color:#6b6257;margin:0 0 18px}}
+  section .sub-h{{font-size:1rem;margin:24px 0 4px;color:var(--rock)}}
   .cond{{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}}
   .cond .bar{{display:flex;align-items:center;gap:12px;padding:14px 18px;color:#fff;font-weight:600}}
   .cond .bar.warn{{background:var(--warn)}}
@@ -500,6 +554,10 @@ TEMPLATE = """<!DOCTYPE html>
     <p class="lead">{sleep}</p>
     <ul class="clean">
 {sleep_items}
+    </ul>
+    <h3 class="sub-h">Campsites</h3>
+    <ul class="clean">
+{campsite_items}
     </ul>
     <a class="btn liche" href="{booking_url}" target="_blank" rel="noopener nofollow sponsored">See stays nearby</a>
   </div>
@@ -892,6 +950,7 @@ def build_one(conn, slug):
         access=info["access"],
         access_items=_li([b + e for b, e in info["access_steps"]]),
         sleep=info["sleep"], sleep_items=_ul(info["sleep_items"]),
+        campsite_items=_ul(CAMPSITES.get(slug, [])),
         climb=info["climb"], climb_items=_ul(info["climb_items"]),
         badweather=info["badweather"],
         badweather_items=_ul(info["badweather_items"]),
